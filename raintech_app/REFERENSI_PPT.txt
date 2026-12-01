@@ -1,8 +1,0 @@
-Referensi tabel dari file Slide-CIV-202-CIV-202-P11-Hujan-Rencana.pdf:
-- Slide/halaman 7: Tabel 1 YT Gumbel
-- Slide/halaman 8: Tabel 2 Yn Gumbel
-- Slide/halaman 9: Tabel 3 Sn Gumbel
-- Slide/halaman 11: Tabel 4 K Log Pearson Tipe III
-- Slide/halaman 13: Tabel 6 Kt Normal
-- Slide/halaman 15: Tabel 5 Kt Log Normal
-- Slide/halaman 17: Contoh data 15 tahun untuk uji Gumbel

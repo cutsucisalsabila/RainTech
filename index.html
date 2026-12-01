@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RainTech | Analisis Curah Hujan Rencana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">R</div><div><b>RainTech</b><small>Hydrology Tools</small></div></div>
+    <div class="nav-label">MENU UTAMA</div>
+    <a class="nav active" href="#dashboard">▦ <span>Dashboard</span></a>
+    <a class="nav" href="#input">▤ <span>Input Data</span></a>
+    <a class="nav" href="#parameter">∑ <span>Parameter Statistik</span></a>
+    <a class="nav" href="#analisis">⌁ <span>Analisis Distribusi</span></a>
+    <a class="nav" href="#hasil">▥ <span>Hasil Perhitungan</span></a>
+    <a class="nav" href="#uji">✓ <span>Uji Kecocokan</span></a>
+    <a class="nav" href="#rekomendasi">★ <span>Rekomendasi</span></a>
+    <div class="sidebar-bottom">Aplikasi Perhitungan<br>Curah Hujan Rencana<br><small>Versi 1.0</small></div>
+  </aside>
+
+  <main class="main" id="dashboard">
+    <header class="topbar"><div><span class="eyebrow">APLIKASI HIDROLOGI</span><h1>Rainfall Analysis Dashboard</h1><p>Pengolahan data dan perhitungan curah hujan rencana.</p></div><div class="top-pill">● Sistem siap digunakan</div></header>
+
+    <section class="stats">
+      <article class="stat-card"><span>Jumlah Data</span><strong id="stat-count">0</strong><small>Data hujan tahunan</small></article>
+      <article class="stat-card"><span>Rata-rata Hujan</span><strong id="stat-mean">—</strong><small>mm/tahun</small></article>
+      <article class="stat-card"><span>Metode Tersedia</span><strong>4</strong><small>Distribusi probabilitas</small></article>
+      <article class="stat-card"><span>Periode Ulang</span><strong>6</strong><small>2 sampai 100 tahun</small></article>
+    </section>
+
+    <section class="panel" id="input">
+      <div class="section-heading"><div><span class="step">01</span><h2>Input Data Curah Hujan</h2><p>Masukkan data curah hujan maksimum tahunan (mm).</p></div></div>
+      <label for="rain-data">Data curah hujan (pisahkan dengan baris baru atau koma)</label>
+      <textarea id="rain-data" rows="6" placeholder="Contoh:&#10;120&#10;145&#10;132&#10;160&#10;..."></textarea>
+      <div class="input-foot"><span id="input-info">Belum ada data yang dimasukkan.</span><button class="btn btn-primary" id="process-btn">Proses Data →</button></div>
+    </section>
+
+    <section class="panel" id="parameter">
+      <div class="section-heading"><div><span class="step">02</span><h2>Parameter Statistik</h2><p>Parameter dihitung dari data yang dimasukkan.</p></div><span class="tag">Otomatis</span></div>
+      <div class="parameter-grid">
+        <div class="parameter"><small>Rata-rata (X̄)</small><b id="p-mean">—</b></div>
+        <div class="parameter"><small>Standar Deviasi (S)</small><b id="p-sd">—</b></div>
+        <div class="parameter"><small>Koefisien Kemencengan (Cs)</small><b id="p-cs">—</b></div>
+        <div class="parameter"><small>Koefisien Kurtosis (Ck)</small><b id="p-ck">—</b></div>
+        <div class="parameter"><small>Rata-rata Log (Log X̄)</small><b id="p-logmean">—</b></div>
+        <div class="parameter"><small>Standar Deviasi Log (Slog)</small><b id="p-logsd">—</b></div>
+        <div class="parameter"><small>Cs Data Log (Cs log)</small><b id="p-logcs">—</b></div>
+      </div>
+      <p class="hint">Catatan: parameter dihitung menggunakan statistik sampel. Perhitungan distribusi Log Pearson III menggunakan pendekatan faktor frekuensi.</p>
+    </section>
+
+    <section class="panel" id="kualitas-data">
+      <div class="section-heading"><div><span class="step">02A</span><h2>Pemeriksaan Kualitas dan Konsistensi Data</h2><p>Diagnostik RAPS untuk data yang dimasukkan secara berurutan dari tahun terlama ke terbaru.</p></div><span class="tag">Tambahan V3.3</span></div>
+      <p class="hint">RAPS (Rescaled Adjusted Partial Sums) menampilkan statistik Q/√n dan R/√n. Bandingkan dengan nilai kritis RAPS pada tabel acuan yang digunakan dalam perkuliahan. Aplikasi tidak otomatis menyatakan konsisten/tidak konsisten karena nilai kritis bergantung pada jumlah data dan taraf uji.</p>
+      <div class="table-wrap"><table><thead><tr><th>Jumlah data (n)</th><th>Rata-rata (mm)</th><th>Standar deviasi</th><th>Q/√n</th><th>R/√n</th><th>Interpretasi</th></tr></thead><tbody id="raps-body"><tr><td colspan="6" class="empty">Masukkan data dan klik Proses Data.</td></tr></tbody></table></div>
+      <p class="hint" id="raps-note">Pastikan data diurutkan kronologis dari tahun paling lama ke tahun paling baru sebelum menjalankan RAPS.</p>
+    </section>
+
+    <section class="panel" id="analisis">
+      <div class="section-heading"><div><span class="step">03</span><h2>Pengaturan Analisis</h2><p>Pilih metode distribusi dan periode ulang yang ingin dihitung.</p></div></div>
+      <div class="choice-layout">
+        <div><label>Metode distribusi</label>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="method" value="normal" checked> Normal</label>
+            <label class="check"><input type="checkbox" name="method" value="lognormal" checked> Log Normal</label>
+            <label class="check"><input type="checkbox" name="method" value="gumbel" checked> Gumbel</label>
+            <label class="check"><input type="checkbox" name="method" value="logpearson" checked> Log Pearson Tipe III</label>
+          </div>
+        </div>
+        <div><label>Periode ulang (tahun)</label>
+          <div class="checks periods">
+            <label class="check"><input type="checkbox" name="period" value="2" checked> 2</label>
+            <label class="check"><input type="checkbox" name="period" value="5" checked> 5</label>
+            <label class="check"><input type="checkbox" name="period" value="10" checked> 10</label>
+            <label class="check"><input type="checkbox" name="period" value="25" checked> 25</label>
+            <label class="check"><input type="checkbox" name="period" value="50" checked> 50</label>
+            <label class="check"><input type="checkbox" name="period" value="100" checked> 100</label>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary calculate-btn" id="calculate-btn">Hitung Curah Hujan Rencana →</button>
+      <p class="error" id="error-msg"></p>
+    </section>
+
+    <section class="panel" id="hasil">
+      <div class="section-heading"><div><span class="step">04</span><h2>Hasil Curah Hujan Rencana</h2><p>Hasil perhitungan berdasarkan metode dan periode ulang terpilih.</p></div><button class="btn btn-light" id="csv-btn">Unduh CSV</button></div>
+      <div class="table-wrap"><table><thead id="result-head"><tr><th>Metode / Periode</th><th>Belum dihitung</th></tr></thead><tbody id="result-body"><tr><td colspan="2" class="empty">Masukkan data, lalu tekan tombol hitung.</td></tr></tbody></table></div>
+      <div class="chart-area"><div class="chart-title"><b>Grafik Perbandingan</b><small>Curah hujan rencana (mm)</small></div><canvas id="result-chart" height="260"></canvas></div>
+      <p class="hint">Hasil ini merupakan implementasi awal untuk pembelajaran. Khusus Gumbel digunakan pendekatan nilai reduced mean dan reduced standard deviation; Log Pearson III menggunakan pendekatan Wilson–Hilferty. Cocokkan tabel/faktor frekuensi dan ketentuan dosen sebelum digunakan sebagai hasil akhir tugas.</p>
+    </section>
+    <section class="panel" id="uji">
+      <div class="section-heading"><div><span class="step">05</span><h2>Uji Kecocokan Distribusi</h2><p>Pengujian K-S dan Chi-Kuadrat untuk distribusi yang dipilih. Jalankan hitung terlebih dahulu.</p></div></div>
+      <div class="test-grid">
+        <div class="test-card"><h3>Smirnov–Kolmogorov (K-S)</h3><p>Bandingkan selisih maksimum antara CDF empiris dan teoritis.</p><div class="table-wrap"><table><thead><tr><th>Distribusi</th><th>D maks</th><th>D kritis (α=5%)</th><th>Status</th></tr></thead><tbody id="ks-body"><tr><td colspan="4" class="empty">Belum diuji.</td></tr></tbody></table></div></div>
+        <div class="test-card"><h3>Chi-Kuadrat (χ²)</h3><p>Frekuensi observasi dibandingkan frekuensi harapan; distribusi dinyatakan <b>Lolos</b> apabila χ² hitung ≤ χ² kritis (α = 5%).</p><div class="table-wrap"><table><thead><tr><th>Distribusi</th><th>χ² hitung</th><th>Kelas</th><th>Fe/kelas</th><th>df</th><th>χ² kritis</th><th>Status</th></tr></thead><tbody id="chi-body"><tr><td colspan="7" class="empty">Belum diuji.</td></tr></tbody></table></div></div>
+      </div>
+      <p class="hint">Catatan: K-S memakai batas kritis pendekatan 1,36/√n pada α=5%. Uji Chi-Kuadrat menggunakan jumlah kelas yang sama untuk semua metode berdasarkan rumus Sturges (k = 1 + 3,322 log n, minimal 5 kelas). Derajat kebebasan (df = k − 1 − p) dibedakan berdasarkan jumlah parameter distribusi (p = 2 untuk Normal, Log Normal, Gumbel; p = 3 untuk Log Pearson Tipe III), sehingga nilai χ² kritis (α=5%) berbeda sesuai df masing-masing metode.</p>
+    </section>
+    <section class="panel" id="rekomendasi">
+      <div class="section-heading"><div><span class="step">06</span><h2>Kesimpulan & Rekomendasi Distribusi</h2><p>Ringkasan kelayakan berdasarkan kedua pengujian.</p></div></div>
+      <div id="recommendation" class="recommendation empty">Lakukan perhitungan dan uji kecocokan untuk melihat rekomendasi.</div>
+    </section>
+    <footer>RainTech © 2026 · Aplikasi Perhitungan Curah Hujan Rencana · Versi 3.3</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
